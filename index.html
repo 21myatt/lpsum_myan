@@ -160,15 +160,32 @@
       let modernText = [];
       let ngapiText = [];
 
-      // Load data from JSON file
-      fetch("data.json")
-        .then((response) => response.json())
+      // Load data from JSON file (force fresh fetch and better error logging)
+      fetch("/data.json", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(
+              `Failed to load data.json: ${response.status} ${response.statusText}`,
+            );
+          }
+          const ct = response.headers.get("content-type") || "";
+          if (!ct.includes("application/json")) {
+            console.warn("data.json served with unexpected Content-Type:", ct);
+          }
+          return response.json();
+        })
         .then((data) => {
           paliText = data.paliText;
           modernText = data.modernText;
           ngapiText = data.ngapiText;
         })
-        .catch((error) => console.error("Error loading data:", error));
+        .catch((error) => {
+          console.error("Error loading data:", error);
+          // Helpful hint in console for debugging deployed site
+          console.info(
+            "If you see a 304 in Network, try disabling cache or redeploying. You can also test: fetch('/data.json',{cache:'no-store'}) in console.",
+          );
+        });
       function generateIpsum() {
         const num = document.getElementById("numInput").value;
         const style = document.getElementById("styleSelect").value;
