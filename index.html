@@ -130,6 +130,11 @@
             <option value="pali">ပါဠိစတိုင်</option>
             <option value="modern">ခေတ်ပေါ်စတိုင်</option>
             <option value="ngapi">ငါးပိ စတိုင်</option>
+            <option value="shan">Shan Language</option>
+            <option value="mon">Mon Language</option>
+            <option value="chin">Chin Language</option>
+            <option value="karen">Karen Language</option>
+            <option value="kachin">Kachin Language</option>
           </select>
         </div>
         <div class="control-row">
@@ -159,12 +164,23 @@
       let paliText = [];
       let modernText = [];
       let ngapiText = [];
+      let shanText = [];
+      let monText = [];
+      let chinText = [];
+      let karenText = [];
+      let kachinText = [];
       let dataLoaded = false;
 
       function getSourceArray(style) {
         if (style === "pali") return paliText;
         if (style === "modern") return modernText;
-        return ngapiText;
+        if (style === "ngapi") return ngapiText;
+        if (style === "shan") return shanText;
+        if (style === "mon") return monText;
+        if (style === "chin") return chinText;
+        if (style === "karen") return karenText;
+        if (style === "kachin") return kachinText;
+        return [];
       }
 
       function setOutputMessage(message) {
@@ -192,9 +208,14 @@
           return response.json();
         })
         .then((data) => {
-          paliText = data.paliText;
-          modernText = data.modernText;
-          ngapiText = data.ngapiText;
+          paliText = data.paliText || [];
+          modernText = data.modernText || [];
+          ngapiText = data.ngapiText || [];
+          shanText = data.shanText || [];
+          monText = data.monText || [];
+          chinText = data.chinText || [];
+          karenText = data.karenText || [];
+          kachinText = data.kachinText || [];
           dataLoaded = true;
           generateIpsum();
         })
